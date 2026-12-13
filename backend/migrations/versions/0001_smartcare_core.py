@@ -14,6 +14,14 @@ depends_on = None
 
 
 def upgrade() -> None:
+    bind = op.get_bind()
+    if bind.dialect.name == "postgresql":
+        op.execute(
+            sa.text(
+                "ALTER TABLE alembic_version "
+                "ALTER COLUMN version_num TYPE VARCHAR(64)"
+            )
+        )
     op.create_table(
         "departments",
         sa.Column("id", sa.Integer(), primary_key=True),
