@@ -1,0 +1,15 @@
+unit: appointments-api
+bindings:
+  - type: route-declaration
+    name: "Appointment router routes"
+    source_loc: "backend/src/routes/appointmentRoutes.ts:8"
+    target: "appointment router"
+    must_appear_in_target: true
+    notes: "Routes cover patient listing, booking, doctor listing, and status updates."
+  - type: filter
+    name: "authMiddleware"
+    source_loc: "backend/src/routes/appointmentRoutes.ts:3"
+    target: "appointment router"
+    must_appear_in_target: true
+    notes: "JWT authentication is applied to all routes; role and ownership enforcement are absent."
+runtime_config: []

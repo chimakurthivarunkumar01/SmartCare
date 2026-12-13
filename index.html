@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Plus - Advanced Healthcare Appointments</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Side Menu -->
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <button class="close-menu" onclick="toggleMenu()">✕</button>
+        </div>
+        <ul class="menu-items">
+            <li><a href="#home">🏠 Home</a></li>
+            <li><a href="#services">💼 Services</a></li>
+            <li><a href="#doctors">👨‍⚕️ Our Doctors</a></li>
+            <li><a href="#gallery">🖼️ Gallery</a></li>
+            <li><a href="#about">ℹ️ About Us</a></li>
+            <li><a href="#contact">📞 Contact</a></li>
+            <li><a href="patient-login.html">🔐 Patient Login</a></li>
+            <li><a href="doctor-login.html">👨‍⚕️ Doctor Login</a></li>
+        </ul>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <div class="logo">
+                <span class="logo-icon">⚕️</span>
+                <span class="logo-text">MediCare<span class="logo-plus">Plus</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#doctors">Doctors</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <select class="language-selector" onchange="changeLanguage(this.value)">
+                    <option value="en">🇺🇸 EN</option>
+                    <option value="es">🇪🇸 ES</option>
+                    <option value="fr">🇫🇷 FR</option>
+                    <option value="de">🇩🇪 DE</option>
+                    <option value="hi">🇮🇳 HI</option>
+                </select>
+                <select class="country-selector" onchange="changeCountry(this.value)">
+                    <option value="us">🇺🇸 USA</option>
+                    <option value="uk">🇬🇧 UK</option>
+                    <option value="in">🇮🇳 India</option>
+                    <option value="ca">🇨🇦 Canada</option>
+                </select>
+                <button class="btn-login" onclick="window.location.href='patient-login.html'">Patient</button>
+                <button class="btn-signup" onclick="window.location.href='doctor-login.html'">Doctor</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <div class="hero-bg-image" style="background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1920&h=1080&fit=crop&crop=center&auto=format&q=80');"></div>
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Your Health, Our Priority</h1>
+            <p class="hero-subtitle">Book appointments with top specialists in seconds. Experience healthcare reimagined with cutting-edge technology.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="window.location.href='book-appointment.html'">Book Appointment</button>
+                <button class="btn-secondary" onclick="scrollToSection('doctors')">View Doctors</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3>500+</h3>
+                    <p>Expert Doctors</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50K+</h3>
+                    <p>Happy Patients</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Support Available</p>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Medical Services</h2>
+            <p class="section-subtitle">Comprehensive healthcare services for all your needs</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #ff6b6b, #ff8e8e);">❤️</div>
+                    <h3>Cardiology</h3>
+                    <p>Heart and cardiovascular care</p>
+                    <ul>
+                        <li>ECG & Echo tests</li>
+                        <li>Heart surgery</li>
+                        <li>Cardiac rehabilitation</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #4ecdc4, #44a08d);">🧠</div>
+                    <h3>Neurology</h3>
+                    <p>Brain and nervous system</p>
+                    <ul>
+                        <li>MRI & CT scans</li>
+                        <li>Stroke treatment</li>
+                        <li>Epilepsy care</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #45b7d1, #96c93d);">👶</div>
+                    <h3>Pediatrics</h3>
+                    <p>Children's healthcare</p>
+                    <ul>
+                        <li>Vaccinations</li>
+                        <li>Growth monitoring</li>
+                        <li>Child development</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">🦴</div>
+                    <h3>Orthopedics</h3>
+                    <p>Bone and joint care</p>
+                    <ul>
+                        <li>Joint replacement</li>
+                        <li>Sports injuries</li>
+                        <li>Fracture treatment</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">🔬</div>
+                    <h3>Laboratory</h3>
+                    <p>Diagnostic testing</p>
+                    <ul>
+                        <li>Blood tests</li>
+                        <li>Urine analysis</li>
+                        <li>Pathology</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">🚑</div>
+                    <h3>Emergency</h3>
+                    <p>24/7 emergency care</p>
+                    <ul>
+                        <li>Trauma care</li>
+                        <li>Critical care</li>
+                        <li>Ambulance service</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hospital Info Section -->
+    <section class="hospital-info-section">
+        <div class="container">
+            <h2 class="section-title">About MediCare Plus</h2>
+            <div class="hospital-info-grid">
+                <div class="info-card">
+                    <div class="info-icon">🏥</div>
+                    <h3>Our Location</h3>
+                    <p><strong>MediCare Plus Medical Center</strong></p>
+                    <p>123 Healthcare Avenue</p>
+                    <p>Medical District, California 90210</p>
+                    <p>United States</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">📞</div>
+                    <h3>Contact Information</h3>
+                    <p><strong>Main:</strong> +1 (555) 123-4567</p>
+                    <p><strong>Emergency:</strong> +1 (555) 911-HELP</p>
+                    <p><strong>Email:</strong> info@medicareplus.com</p>
+                    <p><strong>Appointments:</strong> book@medicareplus.com</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">⏰</div>
+                    <h3>Operating Hours</h3>
+                    <p><strong>Mon-Fri:</strong> 8:00 AM - 8:00 PM</p>
+                    <p><strong>Saturday:</strong> 9:00 AM - 6:00 PM</p>
+                    <p><strong>Sunday:</strong> 10:00 AM - 4:00 PM</p>
+                    <p><strong>Emergency:</strong> 24/7</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🏆</div>
+                    <h3>Accreditations</h3>
+                    <p><strong>Joint Commission</strong> Accredited</p>
+                    <p><strong>ISO 9001:2015</strong> Certified</p>
+                    <p><strong>NABH</strong> Accredited</p>
+                    <p><strong>5-Star</strong> Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Our State-of-the-Art Facilities</h2>
+            <p class="section-subtitle">Experience world-class healthcare infrastructure</p>
+            <div class="gallery-grid">
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=600&h=400&fit=crop&auto=format&q=80');">
+                    <div class="gallery-overlay">
+                        <h3>Modern Infrastructure</h3>
+                        <p>State-of-the-art medical facilities</p>
+                    </div>
+                </div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=600&h=400&fit=crop&auto=format&q=80');">
+                    <div class="gallery-overlay">
+                        <h3>Advanced Equipment</h3>
+                        <p>Latest medical technology</p>
+                    </div>
+                </div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1551076805-e1869033e561?w=600&h=400&fit=crop&auto=format&q=80');">
+                    <div class="gallery-overlay">
+                        <h3>Expert Team</h3>
+                        <p>Highly qualified professionals</p>
+                    </div>
+                </div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=600&h=400&fit=crop&auto=format&q=80');">
+                    <div class="gallery-overlay">
+                        <h3>Patient Care</h3>
+                        <p>Compassionate healthcare</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Medical Services</h2>
+            <p class="section-subtitle">Comprehensive healthcare services for all your needs</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #ff6b6b, #ff8e8e);">❤️</div>
+                    <h3>Cardiology</h3>
+                    <p>Heart and cardiovascular care</p>
+                    <ul>
+                        <li>ECG & Echo tests</li>
+                        <li>Heart surgery</li>
+                        <li>Cardiac rehabilitation</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #4ecdc4, #44a08d);">🧠</div>
+                    <h3>Neurology</h3>
+                    <p>Brain and nervous system</p>
+                    <ul>
+                        <li>MRI & CT scans</li>
+                        <li>Stroke treatment</li>
+                        <li>Epilepsy care</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #45b7d1, #96c93d);">👶</div>
+                    <h3>Pediatrics</h3>
+                    <p>Children's healthcare</p>
+                    <ul>
+                        <li>Vaccinations</li>
+                        <li>Growth monitoring</li>
+                        <li>Child development</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">🦴</div>
+                    <h3>Orthopedics</h3>
+                    <p>Bone and joint care</p>
+                    <ul>
+                        <li>Joint replacement</li>
+                        <li>Sports injuries</li>
+                        <li>Fracture treatment</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">🔬</div>
+                    <h3>Laboratory</h3>
+                    <p>Diagnostic testing</p>
+                    <ul>
+                        <li>Blood tests</li>
+                        <li>Urine analysis</li>
+                        <li>Pathology</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">🚑</div>
+                    <h3>Emergency</h3>
+                    <p>24/7 emergency care</p>
+                    <ul>
+                        <li>Trauma care</li>
+                        <li>Critical care</li>
+                        <li>Ambulance service</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hospital Info Section -->
+    <section class="hospital-info-section">
+        <div class="container">
+            <h2 class="section-title">About MediCare Plus</h2>
+            <div class="hospital-info-grid">
+                <div class="info-card">
+                    <div class="info-icon">🏥</div>
+                    <h3>Our Location</h3>
+                    <p><strong>MediCare Plus Medical Center</strong></p>
+                    <p>123 Healthcare Avenue</p>
+                    <p>Medical District, California 90210</p>
+                    <p>United States</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">📞</div>
+                    <h3>Contact Information</h3>
+                    <p><strong>Main:</strong> +1 (555) 123-4567</p>
+                    <p><strong>Emergency:</strong> +1 (555) 911-HELP</p>
+                    <p><strong>Email:</strong> info@medicareplus.com</p>
+                    <p><strong>Appointments:</strong> book@medicareplus.com</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">⏰</div>
+                    <h3>Operating Hours</h3>
+                    <p><strong>Mon-Fri:</strong> 8:00 AM - 8:00 PM</p>
+                    <p><strong>Saturday:</strong> 9:00 AM - 6:00 PM</p>
+                    <p><strong>Sunday:</strong> 10:00 AM - 4:00 PM</p>
+                    <p><strong>Emergency:</strong> 24/7</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🏆</div>
+                    <h3>Accreditations</h3>
+                    <p><strong>Joint Commission</strong> Accredited</p>
+                    <p><strong>ISO 9001:2015</strong> Certified</p>
+                    <p><strong>NABH</strong> Accredited</p>
+                    <p><strong>5-Star</strong> Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="features" id="services">
+        <div class="container">
+            <h2 class="section-title">Why Choose MediCare Plus?</h2>
+            <p class="section-subtitle">Experience the future of healthcare management</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🗓️</div>
+                    <h3>Easy Booking</h3>
+                    <p>Schedule appointments with your preferred doctors in just a few clicks</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍⚕️</div>
+                    <h3>Top Specialists</h3>
+                    <p>Access to board-certified doctors across all medical specialties</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Digital Records</h3>
+                    <p>Secure access to your complete medical history anytime, anywhere</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Smart Reminders</h3>
+                    <p>Never miss an appointment with automated notifications</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💊</div>
+                    <h3>Prescription Management</h3>
+                    <p>Digital prescriptions delivered directly to your device</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏥</h3>
+                    <h3>Multi-Facility Access</h3>
+                    <p>Book across our network of partner hospitals and clinics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Account</h3>
+                    <p>Sign up in seconds with your basic information</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Choose Doctor</h3>
+                    <p>Browse specialists and select your preferred doctor</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Book Slot</h3>
+                    <p>Pick a convenient time from available slots</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Get Confirmation</h3>
+                    <p>Receive instant confirmation and reminders</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="doctors-section" id="doctors">
+        <div class="container">
+            <h2 class="section-title">Meet Our Expert Doctors</h2>
+            <p class="section-subtitle">Board-certified specialists dedicated to your health</p>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <span class="avatar-icon">👩‍⚕️</span>
+                    </div>
+                    <h3>Dr. Sarah Johnson</h3>
+                    <p class="specialty">Cardiologist</p>
+                    <p class="experience">⭐ 15 years experience</p>
+                    <p class="rating">⭐⭐⭐⭐⭐ 4.9/5.0</p>
+                    <button class="btn-book" onclick="window.location.href='book-appointment.html'">Book Appointment</button>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <span class="avatar-icon">👨‍⚕️</span>
+                    </div>
+                    <h3>Dr. Michael Chen</h3>
+                    <p class="specialty">Neurologist</p>
+                    <p class="experience">⭐ 12 years experience</p>
+                    <p class="rating">⭐⭐⭐⭐⭐ 4.8/5.0</p>
+                    <button class="btn-book" onclick="window.location.href='book-appointment.html'">Book Appointment</button>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-avatar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <span class="avatar-icon">👩‍⚕️</span>
+                    </div>
+                    <h3>Dr. Emily Rodriguez</h3>
+                    <p class="specialty">Pediatrician</p>
+                    <p class="experience">⭐ 10 years experience</p>
+                    <p class="rating">⭐⭐⭐⭐⭐ 5.0/5.0</p>
+                    <button class="btn-book" onclick="window.location.href='book-appointment.html'">Book Appointment</button>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-avatar" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <span class="avatar-icon">👨‍⚕️</span>
+                    </div>
+                    <h3>Dr. James Wilson</h3>
+                    <p class="specialty">Orthopedic Surgeon</p>
+                    <p class="experience">⭐ 18 years experience</p>
+                    <p class="rating">⭐⭐⭐⭐⭐ 4.9/5.0</p>
+                    <button class="btn-book" onclick="window.location.href='book-appointment.html'">Book Appointment</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-background">
+            <div class="cta-bg-image" style="background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1920&h=600&fit=crop&auto=format&q=80');"></div>
+            <div class="cta-overlay"></div>
+        </div>
+        <div class="cta-content">
+            <h2>Ready to Take Control of Your Health?</h2>
+            <p>Join thousands of patients who trust MediCare Plus for their healthcare needs</p>
+            <button class="btn-cta" onclick="window.location.href='book-appointment.html'">Get Started Now</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>MediCare Plus</h4>
+                <p>Revolutionizing healthcare appointments with cutting-edge technology and compassionate care.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#doctors">Find Doctors</a></li>
+                    <li><a href="#about">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li>📞 +1 (555) 123-4567</li>
+                    <li>✉️ support@medicareplus.com</li>
+                    <li>📍 123 Healthcare Ave, Medical City</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Emergency</h4>
+                <p class="emergency-number">🚨 911</p>
+                <p>24/7 Emergency Services Available</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MediCare Plus. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+unit: appointment-booking-page
+side_effects:
+  - source_loc: "frontend/src/pages/BookAppointment.tsx:32"
+    effect: "Submit appointment request, show success alert, and navigate to patient dashboard."
+    must_preserve: true
+branches:
+  - source_loc: "frontend/src/pages/BookAppointment.tsx:18"
+    condition: "Doctor API request succeeds or fails"
+    behavior: "Populate doctor choices on success; log failure otherwise."
+    must_preserve: true
+error_paths:
+  - source_loc: "frontend/src/pages/BookAppointment.tsx:42"
+    trigger: "Booking request rejects."
+    outcome: "Show a failure alert."
+    contract: "No stable API error mapping."
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "frontend/src/pages/BookAppointment.tsx:1"
+    scope: "Booking persistence is performed by the API."
+    isolation: "not specified"
+    must_preserve: false

@@ -1,0 +1,94 @@
+tasks_to_impl:
+  batch_status: complete
+  traceability:
+    - requirement: "ML model modularity and synthetic safeguards"
+      implementation:
+        - "backend/app/ml.py"
+        - "backend/train_ml.py"
+      status: complete
+    - requirement: "Generative AI and report safety"
+      implementation:
+        - "backend/app/config.py"
+        - "backend/app/routers/operations.py"
+      status: complete
+    - requirement: "Security and quality"
+      implementation:
+        - "backend/app/main.py"
+        - "frontend/src/api.test.ts"
+        - "frontend/package.json"
+      status: complete
+    - requirement: "Deployment migration coverage"
+      implementation:
+        - "backend/migrations/versions/0003_complete_smartcare_schema.py"
+        - "docker-compose.yml"
+        - "backend/Dockerfile"
+        - "frontend/Dockerfile"
+      status: complete
+    - requirement: "Laboratory and pharmacy operations"
+      implementation:
+        - "backend/app/routers/operations.py"
+        - "backend/app/schemas.py"
+        - "frontend/src/pages/LaboratoryPage.tsx"
+        - "frontend/src/pages/PharmacyPage.tsx"
+        - "frontend/src/pages/PatientRecordsPage.tsx"
+      status: complete
+      validation:
+        backend_tests: "9 passed"
+        frontend_tests: "2 passed"
+        frontend_build: "passed"
+    - requirement: "Ward, admission, billing, and discharge workflows"
+      implementation:
+        - "backend/app/routers/operations.py"
+        - "backend/app/schemas.py"
+        - "backend/tests/test_core_workflows.py"
+        - "frontend/src/pages/WardsPage.tsx"
+        - "frontend/src/App.tsx"
+        - "frontend/src/components/AppShell.tsx"
+        - "frontend/src/i18n.tsx"
+      status: complete
+      validation:
+        backend_tests: "11 passed"
+        frontend_tests: "3 passed"
+        frontend_build: "passed"
+        openapi_routes: "passed"
+    - requirement: "Patient billing and insurance claim tracking"
+      implementation:
+        - "backend/app/schemas.py"
+        - "backend/app/routers/operations.py"
+        - "backend/tests/test_core_workflows.py"
+        - "frontend/src/pages/PatientRecordsPage.tsx"
+        - "frontend/src/pages/BillingPage.tsx"
+        - "frontend/src/App.tsx"
+        - "frontend/src/components/AppShell.tsx"
+        - "frontend/src/i18n.tsx"
+      status: complete
+      validation:
+        backend_tests: "12 passed"
+        frontend_tests: "3 passed"
+        frontend_build: "passed"
+        openapi_routes: "passed against the running API"
+    - requirement: "In-app notifications and delivery-status honesty"
+      implementation:
+        - "backend/app/notifications.py"
+        - "backend/app/schemas.py"
+        - "backend/app/routers/appointments.py"
+        - "backend/app/routers/operations.py"
+        - "backend/tests/test_core_workflows.py"
+        - "frontend/src/pages/NotificationsPage.tsx"
+        - "frontend/src/App.tsx"
+        - "frontend/src/components/AppShell.tsx"
+        - "frontend/src/i18n.tsx"
+      status: complete
+      validation:
+        backend_tests: "13 passed"
+        frontend_tests: "3 passed"
+        frontend_build: "passed"
+        openapi_routes: "pending live probe"
+    - requirement: "Advanced forecasting, monitoring, navigation, consent, and complaint workflows"
+      implementation:
+        - "backend/app/ml.py"
+        - "backend/app/routers/operations.py"
+        - "backend/tests/test_core_workflows.py"
+      status: complete
+      validation:
+        backend_tests: "14 passed"

@@ -1,0 +1,20 @@
+unit: doctors-api
+side_effects: []
+branches:
+  - source_loc: "backend/src/routes/doctorRoutes.ts:34"
+    condition: "Doctor query returns no rows"
+    behavior: "Return 404 Doctor not found."
+    must_preserve: true
+error_paths:
+  - source_loc: "backend/src/routes/doctorRoutes.ts:17"
+    trigger: "Doctor list query fails."
+    outcome: "Return 500 Failed to fetch doctors."
+    contract: "JSON {error: string}."
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "backend/src/routes/doctorRoutes.ts:1"
+    scope: "Read-only queries."
+    isolation: "not applicable"
+    must_preserve: false

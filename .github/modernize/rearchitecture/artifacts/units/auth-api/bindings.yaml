@@ -1,0 +1,21 @@
+unit: auth-api
+bindings:
+  - type: route-declaration
+    name: "POST /api/auth/register"
+    source_loc: "backend/src/routes/authRoutes.ts:9"
+    target: "auth router"
+    must_appear_in_target: true
+    notes: "Accepts email, password, role, and name."
+  - type: route-declaration
+    name: "POST /api/auth/login"
+    source_loc: "backend/src/routes/authRoutes.ts:33"
+    target: "auth router"
+    must_appear_in_target: true
+    notes: "Accepts email, password, and role."
+runtime_config:
+  - key: JWT_SECRET
+    source_loc: "backend/src/routes/authRoutes.ts:22"
+    source: env
+    default_value: "secret"
+    must_appear_in_target: true
+    notes: "Fallback is insecure and must not be copied."

@@ -1,0 +1,3 @@
+@echo off
+echo Opening Hospital Appointment System Homepage...
+call "%~dp0start-frontend.bat"

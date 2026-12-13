@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Appointments",
+    "approved": true,
+    "keywords": ["appointment", "booking", "schedule", "doctor", "reschedule", "cancel"],
+    "text_en": "Appointments can be viewed, booked, rescheduled, or cancelled in the SmartCare Appointments workspace. Time and doctor availability are controlled by the hospital.",
+    "text_te": "అపాయింట్మెంట్లు SmartCare అపాయింట్మెంట్స్ విభాగంలో చూడవచ్చు, బుక్ చేయవచ్చు, తిరిగి షెడ్యూల్ చేయవచ్చు లేదా రద్దు చేయవచ్చు."
+  },
+  {
+    "title": "Laboratory services",
+    "approved": true,
+    "keywords": ["laboratory", "lab", "test", "report", "sample"],
+    "text_en": "Laboratory reports are released only after authorized verification. Patients can view their own released reports.",
+    "text_te": "ల్యాబొరేటరీ నివేదికలు అధికృత ధృవీకరణ తర్వాత మాత్రమే విడుదల అవుతాయి."
+  },
+  {
+    "title": "Emergency guidance",
+    "approved": true,
+    "keywords": ["emergency", "chest pain", "breathing", "unconscious"],
+    "text_en": "If a situation may be an emergency, contact emergency services or go to the nearest emergency department immediately. SmartCare does not determine emergency priority.",
+    "text_te": "స్థితి అత్యవసరం కావచ్చు అనిపిస్తే వెంటనే అత్యవసర సేవలను సంప్రదించండి లేదా సమీప ఎమర్జెన్సీ విభాగానికి వెళ్లండి."
+  },
+  {
+    "title": "Billing",
+    "approved": true,
+    "keywords": ["bill", "billing", "payment", "insurance", "invoice"],
+    "text_en": "Itemized bills and authorized payment history are available in the patient portal. Billing staff can explain charges.",
+    "text_te": "అంశాల వారీ బిల్లులు మరియు అధికృత చెల్లింపు చరిత్ర పేషెంట్ పోర్టల్లో అందుబాటులో ఉంటాయి."
+  }
+]

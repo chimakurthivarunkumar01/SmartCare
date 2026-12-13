@@ -1,0 +1,57 @@
+flows:
+  - name: "Login token consumed by patient dashboard"
+    medium: local-storage
+    key: token
+    writer:
+      unit: login-page
+      source_loc: "frontend/src/pages/LoginPage.tsx:23"
+    reader:
+      unit: patient-dashboard
+      source_loc: "frontend/src/pages/PatientDashboard.tsx:16"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "After login, a patient dashboard request is authenticated; the replacement may use a safer cookie-backed session."
+    notes: "JWT currently persists in localStorage."
+  - name: "Login token consumed by doctor dashboard"
+    medium: local-storage
+    key: token
+    writer:
+      unit: login-page
+      source_loc: "frontend/src/pages/LoginPage.tsx:23"
+    reader:
+      unit: doctor-dashboard
+      source_loc: "frontend/src/pages/DoctorDashboard.tsx:19"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "After login, a doctor dashboard request is authenticated."
+    notes: "JWT currently persists in localStorage."
+  - name: "Login token consumed by admin dashboard"
+    medium: local-storage
+    key: token
+    writer:
+      unit: login-page
+      source_loc: "frontend/src/pages/LoginPage.tsx:23"
+    reader:
+      unit: admin-dashboard
+      source_loc: "frontend/src/pages/AdminDashboard.tsx:14"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "After login, the admin statistics request is authenticated and restricted to admin."
+    notes: "JWT currently persists in localStorage; the existing API only checks authentication."
+  - name: "Login token consumed by booking page"
+    medium: local-storage
+    key: token
+    writer:
+      unit: login-page
+      source_loc: "frontend/src/pages/LoginPage.tsx:23"
+    reader:
+      unit: appointment-booking-page
+      source_loc: "frontend/src/pages/BookAppointment.tsx:33"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "A patient session can submit an authenticated booking request."
+    notes: "JWT currently persists in localStorage."

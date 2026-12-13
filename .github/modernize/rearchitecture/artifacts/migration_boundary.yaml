@@ -1,0 +1,49 @@
+user_intent:
+  raw_request: "Replace the current hospital appointment app with SmartCare AI using React/TypeScript, FastAPI, SQLAlchemy, PostgreSQL, Alembic, JWT, and RBAC."
+  inferred_acceptance:
+    - "Runnable core application for the Part 1 scope selected by the user."
+    - "Secure authentication and role-specific access for eight roles."
+    - "Patient profiles, doctor schedules, appointments, and queue tokens."
+    - "Advanced AI, pharmacy, laboratory, ward, billing, and discharge functions remain future scope, not fake pages."
+  cleanup_required: false
+strategy: phased
+runtime_reachable:
+  - frontend/src/index.tsx
+  - frontend/src/App.tsx
+  - frontend/src/pages/HomePage.tsx
+  - frontend/src/pages/LoginPage.tsx
+  - frontend/src/pages/PatientDashboard.tsx
+  - frontend/src/pages/DoctorDashboard.tsx
+  - frontend/src/pages/AdminDashboard.tsx
+  - frontend/src/pages/BookAppointment.tsx
+  - backend/src/server.ts
+  - backend/src/routes/authRoutes.ts
+  - backend/src/routes/appointmentRoutes.ts
+  - backend/src/routes/doctorRoutes.ts
+  - backend/src/routes/adminRoutes.ts
+must_rewrite:
+  - path: frontend/package.json
+    reason: "Replace Create React App scripts with the user-specified React/Tailwind stack and supported build tooling."
+  - path: frontend/src
+    reason: "Replace existing demo routes and role pages with SmartCare Part 1 workflows and RBAC-aware UI."
+  - path: backend/src
+    reason: "Replace Express/MySQL endpoints with the specified FastAPI/SQLAlchemy REST API."
+  - path: backend/package.json
+    reason: "The active backend runtime changes from Node.js to Python FastAPI."
+  - path: database/schema.sql
+    reason: "The existing MySQL schema cannot provide PostgreSQL Alembic migrations or the requested core entities."
+  - path: start-backend.bat
+    reason: "The current launcher runs npm; it must start the FastAPI app."
+  - path: start-frontend.bat
+    reason: "The current launcher runs Create React App; it must start the SmartCare frontend."
+copy_as_is: []
+legacy_allowed_to_remain:
+  - "Root-level static HTML/CSS/JavaScript demo pages are disconnected from the React application; keep them inert rather than deleting user content."
+  - "java-services/ReportGenerator.java is not runtime-reachable from the current app or Part 1 scope."
+defer_cleanup:
+  - "Remove or archive the legacy static demo and optional Java utility only after the SmartCare replacement is verified and the user confirms cleanup."
+full_rewrite_reason: null
+implementation_rule: >
+  Implement only the SmartCare Part 1 core selected by the user. Source anchors describe existing behavior; they do not
+  expand scope to AI/ML, RAG, pharmacy, laboratory, ward, discharge, billing, or insurance modules. Keep advanced modules
+  absent or explicitly marked planned. Preserve the legacy static demo files but remove them from the active launch path.

@@ -1,0 +1,15 @@
+unit: patient-dashboard
+bindings:
+  - type: route-declaration
+    name: "React Router route /patient/dashboard"
+    source_loc: "frontend/src/App.tsx:17"
+    target: "PatientDashboard"
+    must_appear_in_target: true
+    notes: "Loads the authenticated patient's appointments."
+runtime_config:
+  - key: "API base URL"
+    source_loc: "frontend/src/pages/PatientDashboard.tsx:16"
+    source: code
+    default_value: "http://localhost:5000"
+    must_appear_in_target: true
+    notes: "Hardcoded API origin."

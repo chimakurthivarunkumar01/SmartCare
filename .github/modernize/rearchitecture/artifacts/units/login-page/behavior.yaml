@@ -1,0 +1,27 @@
+unit: login-page
+side_effects:
+  - source_loc: "frontend/src/pages/LoginPage.tsx:23"
+    effect: "Persist JWT token and selected role in localStorage after successful auth."
+    must_preserve: true
+branches:
+  - source_loc: "frontend/src/pages/LoginPage.tsx:16"
+    condition: "isLogin is true"
+    behavior: "Submit to login endpoint; otherwise submit to registration endpoint."
+    must_preserve: true
+  - source_loc: "frontend/src/pages/LoginPage.tsx:29"
+    condition: "Role is patient, doctor, or admin"
+    behavior: "Navigate to the corresponding role dashboard."
+    must_preserve: true
+error_paths:
+  - source_loc: "frontend/src/pages/LoginPage.tsx:32"
+    trigger: "Authentication request rejects."
+    outcome: "Show an authentication failure alert and log the error."
+    contract: "No stable UI/API error mapping."
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "frontend/src/pages/LoginPage.tsx:1"
+    scope: "No frontend persistence transaction."
+    isolation: "not applicable"
+    must_preserve: false

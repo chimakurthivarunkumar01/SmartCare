@@ -1,0 +1,30 @@
+unit: doctor-dashboard
+side_effects:
+  - source_loc: "frontend/src/pages/DoctorDashboard.tsx:38"
+    effect: "PATCH appointment status, then reload appointments."
+    must_preserve: true
+  - source_loc: "frontend/src/pages/DoctorDashboard.tsx:27"
+    effect: "Clear localStorage when the user logs out."
+    must_preserve: true
+branches:
+  - source_loc: "frontend/src/pages/DoctorDashboard.tsx:79"
+    condition: "Appointment status is pending"
+    behavior: "Offer confirm and cancel actions."
+    must_preserve: true
+  - source_loc: "frontend/src/pages/DoctorDashboard.tsx:94"
+    condition: "Appointment status is confirmed"
+    behavior: "Offer mark-complete action."
+    must_preserve: true
+error_paths:
+  - source_loc: "frontend/src/pages/DoctorDashboard.tsx:24"
+    trigger: "Appointment request rejects."
+    outcome: "Log failure; page retains the empty list."
+    contract: "No user-visible error state."
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "frontend/src/pages/DoctorDashboard.tsx:1"
+    scope: "Status mutation is separate from the subsequent read."
+    isolation: "not specified"
+    must_preserve: false

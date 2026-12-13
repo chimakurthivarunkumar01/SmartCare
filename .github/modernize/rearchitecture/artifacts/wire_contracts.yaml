@@ -1,0 +1,113 @@
+contracts:
+  - name: "Register account"
+    unit: auth-api
+    type: rest
+    stability: may_change
+    source_loc: "backend/src/routes/authRoutes.ts:9"
+    contract:
+      method: POST
+      path: /api/auth/register
+      request: "{email, password, role, name}"
+      response: "201 {token, role}"
+      error: "500 {error}; duplicate/invalid input is not normalized"
+      auth: "None"
+    target_contract:
+      method: "POST /api/v1/auth/register"
+      notes: "Public registration creates patient accounts only; staff roles are provisioned by authorized administrators."
+    semantic_divergence: []
+  - name: "Login"
+    unit: auth-api
+    type: rest
+    stability: may_change
+    source_loc: "backend/src/routes/authRoutes.ts:33"
+    contract:
+      method: POST
+      path: /api/auth/login
+      request: "{email, password, role}"
+      response: "200 {token, role, name}"
+      error: "401 {error: Invalid credentials}; 500 {error}"
+      auth: "None"
+    target_contract:
+      method: "POST /api/v1/auth/login"
+      notes: "Validate credentials and set a short-lived HttpOnly session cookie; return the authenticated user profile."
+    semantic_divergence: []
+  - name: "Patient appointments"
+    unit: appointments-api
+    type: rest
+    stability: may_change
+    source_loc: "backend/src/routes/appointmentRoutes.ts:8"
+    contract:
+      method: GET
+      path: /api/appointments/my-appointments
+      request: "Bearer token"
+      response: "200 appointment rows"
+      error: "401 without valid JWT; 500 on query failure"
+      auth: "JWT authentication only"
+    target_contract:
+      method: "GET /api/v1/appointments"
+      notes: "Return only appointments visible to the authenticated patient or staff member."
+    semantic_divergence: []
+  - name: "Book appointment"
+    unit: appointments-api
+    type: rest
+    stability: may_change
+    source_loc: "backend/src/routes/appointmentRoutes.ts:27"
+    contract:
+      method: POST
+      path: /api/appointments/book
+      request: "{doctorId, departmentId?, date, time}"
+      response: "201 {id, message}"
+      error: "401 without valid JWT; 500 on insert failure"
+      auth: "JWT authentication only"
+    target_contract:
+      method: "POST /api/v1/appointments"
+      notes: "Validate doctor schedule and future time, prevent double-booking transactionally, and create a queue token."
+    semantic_divergence: []
+  - name: "Update appointment status"
+    unit: appointments-api
+    type: rest
+    stability: may_change
+    source_loc: "backend/src/routes/appointmentRoutes.ts:61"
+    contract:
+      method: PATCH
+      path: /api/appointments/:id/status
+      request: "{status}"
+      response: "200 {message}"
+      error: "401 without valid JWT; 500 on update failure"
+      auth: "JWT authentication only"
+    target_contract:
+      method: "PATCH /api/v1/appointments/{appointment_id}/status"
+      notes: "Enforce role, ownership, and an allowed status transition."
+    semantic_divergence: []
+  - name: "List doctors"
+    unit: doctors-api
+    type: rest
+    stability: may_change
+    source_loc: "backend/src/routes/doctorRoutes.ts:7"
+    contract:
+      method: GET
+      path: /api/doctors
+      request: "None"
+      response: "200 doctor rows"
+      error: "500 on query failure"
+      auth: "None"
+    target_contract:
+      method: "GET /api/v1/doctors"
+      notes: "Return active doctors and their department and available schedules."
+    semantic_divergence: []
+  - name: "Admin statistics"
+    unit: admin-api
+    type: rest
+    stability: may_change
+    source_loc: "backend/src/routes/adminRoutes.ts:8"
+    contract:
+      method: GET
+      path: /api/admin/stats
+      request: "Bearer token"
+      response: "200 {totalPatients, totalDoctors, totalAppointments, pendingAppointments}"
+      error: "401 without valid JWT; 500 on query failure"
+      auth: "JWT authentication only; no admin-role check"
+    target_contract:
+      method: "GET /api/v1/dashboard/summary"
+      notes: "Require an authorized role and return a role-scoped dashboard summary."
+    semantic_divergence: []

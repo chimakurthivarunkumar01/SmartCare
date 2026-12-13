@@ -1,0 +1,9 @@
+unit: doctors-api
+bindings:
+  - type: route-declaration
+    name: "GET /api/doctors and GET /api/doctors/:id"
+    source_loc: "backend/src/routes/doctorRoutes.ts:7"
+    target: "doctor router"
+    must_appear_in_target: true
+    notes: "List doctors and fetch one doctor."
+runtime_config: []

@@ -1,0 +1,15 @@
+unit: admin-dashboard
+bindings:
+  - type: route-declaration
+    name: "React Router route /admin/dashboard"
+    source_loc: "frontend/src/App.tsx:19"
+    target: "AdminDashboard"
+    must_appear_in_target: true
+    notes: "Loads aggregate hospital statistics."
+runtime_config:
+  - key: "API base URL"
+    source_loc: "frontend/src/pages/AdminDashboard.tsx:14"
+    source: code
+    default_value: "http://localhost:5000"
+    must_appear_in_target: true
+    notes: "Hardcoded API origin."

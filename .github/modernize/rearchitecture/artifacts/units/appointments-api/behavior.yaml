@@ -1,0 +1,27 @@
+unit: appointments-api
+side_effects:
+  - source_loc: "backend/src/routes/appointmentRoutes.ts:30"
+    effect: "Insert a pending appointment for the authenticated user."
+    must_preserve: true
+  - source_loc: "backend/src/routes/appointmentRoutes.ts:62"
+    effect: "Update appointment status."
+    must_preserve: true
+branches: []
+error_paths:
+  - source_loc: "backend/src/routes/appointmentRoutes.ts:21"
+    trigger: "Appointment query fails."
+    outcome: "Return 500 Failed to fetch appointments."
+    contract: "JSON {error: string}."
+    must_preserve: true
+  - source_loc: "backend/src/routes/appointmentRoutes.ts:35"
+    trigger: "Booking insert fails."
+    outcome: "Return 500 Failed to book appointment."
+    contract: "JSON {error: string}."
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "backend/src/routes/appointmentRoutes.ts:27"
+    scope: "Booking is a single SQL insert; no transaction or double-booking constraint is enforced in this route."
+    isolation: "database default"
+    must_preserve: false

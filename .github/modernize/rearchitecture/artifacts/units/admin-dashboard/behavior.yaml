@@ -1,0 +1,19 @@
+unit: admin-dashboard
+side_effects:
+  - source_loc: "frontend/src/pages/AdminDashboard.tsx:28"
+    effect: "Clear localStorage when the user logs out."
+    must_preserve: true
+branches: []
+error_paths:
+  - source_loc: "frontend/src/pages/AdminDashboard.tsx:17"
+    trigger: "Dashboard stats request rejects."
+    outcome: "Log failure and retain zero-valued statistics."
+    contract: "No user-visible error state."
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "frontend/src/pages/AdminDashboard.tsx:1"
+    scope: "Read-only API call."
+    isolation: "not applicable"
+    must_preserve: false

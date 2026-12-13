@@ -1,0 +1,9 @@
+unit: home-page
+bindings:
+  - type: route-declaration
+    name: "React Router route /"
+    source_loc: "frontend/src/App.tsx:15"
+    target: "HomePage"
+    must_appear_in_target: true
+    notes: "Navigation uses useNavigate."
+runtime_config: []

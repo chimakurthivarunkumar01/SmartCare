@@ -1,0 +1,23 @@
+modules:
+  - name: mysql-pool
+    kind: config
+    source_loc: "backend/src/config/database.ts:1"
+    used_by_units: [auth-api, appointments-api, doctors-api, admin-api]
+    fields:
+      - name: pool
+        type: "mysql2/promise.Pool"
+    god_class: false
+    split_candidate: false
+    migration_strategy: extract
+    notes: "Shared MySQL connection pool; mongoose connector is not used by current routes."
+  - name: jwt-auth-middleware
+    kind: utility
+    source_loc: "backend/src/middleware/authMiddleware.ts:1"
+    used_by_units: [appointments-api, admin-api]
+    fields:
+      - name: authMiddleware
+        type: "Express.RequestHandler"
+    god_class: false
+    split_candidate: false
+    migration_strategy: extract
+    notes: "Verifies a bearer token and attaches decoded data to the request; it does not authorize roles or resource ownership."

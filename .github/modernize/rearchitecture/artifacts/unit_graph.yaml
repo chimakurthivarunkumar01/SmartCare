@@ -1,0 +1,143 @@
+units:
+  - name: home-page
+    trigger: page
+    trigger_detail: "GET /"
+    source_anchors:
+      - path: frontend/src/pages/HomePage.tsx
+        line: 6
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs: []
+  - name: login-page
+    trigger: page
+    trigger_detail: "GET /login"
+    source_anchors:
+      - path: frontend/src/pages/LoginPage.tsx
+        line: 6
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: auth-api
+        via: "POST /api/auth/login or /api/auth/register"
+    shared_refs: []
+  - name: patient-dashboard
+    trigger: page
+    trigger_detail: "GET /patient/dashboard"
+    source_anchors:
+      - path: frontend/src/pages/PatientDashboard.tsx
+        line: 10
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: appointments-api
+        via: "GET /api/appointments/my-appointments"
+    shared_refs: []
+  - name: doctor-dashboard
+    trigger: page
+    trigger_detail: "GET /doctor/dashboard"
+    source_anchors:
+      - path: frontend/src/pages/DoctorDashboard.tsx
+        line: 10
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: appointments-api
+        via: "GET /api/appointments/doctor-appointments and PATCH /api/appointments/:id/status"
+    shared_refs: []
+  - name: admin-dashboard
+    trigger: page
+    trigger_detail: "GET /admin/dashboard"
+    source_anchors:
+      - path: frontend/src/pages/AdminDashboard.tsx
+        line: 5
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: admin-api
+        via: "GET /api/admin/stats"
+    shared_refs: []
+  - name: appointment-booking-page
+    trigger: page
+    trigger_detail: "GET /book-appointment"
+    source_anchors:
+      - path: frontend/src/pages/BookAppointment.tsx
+        line: 9
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: doctors-api
+        via: "GET /api/doctors"
+      - unit: appointments-api
+        via: "POST /api/appointments/book"
+    shared_refs: []
+  - name: api-server
+    trigger: api
+    trigger_detail: "Node.js process startup and GET /"
+    source_anchors:
+      - path: backend/src/server.ts
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: auth-api
+        via: "Express router mounted at /api/auth"
+      - unit: appointments-api
+        via: "Express router mounted at /api/appointments"
+      - unit: doctors-api
+        via: "Express router mounted at /api/doctors"
+      - unit: admin-api
+        via: "Express router mounted at /api/admin"
+    shared_refs: []
+  - name: auth-api
+    trigger: route
+    trigger_detail: "POST /api/auth/register and POST /api/auth/login"
+    source_anchors:
+      - path: backend/src/routes/authRoutes.ts
+        line: 9
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: mysql-pool
+        used_fields: [pool]
+  - name: appointments-api
+    trigger: route
+    trigger_detail: "GET /my-appointments, POST /book, GET /doctor-appointments, PATCH /:id/status under /api/appointments"
+    source_anchors:
+      - path: backend/src/routes/appointmentRoutes.ts
+        line: 8
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: mysql-pool
+        used_fields: [pool]
+      - module: jwt-auth-middleware
+        used_fields: [authMiddleware]
+  - name: doctors-api
+    trigger: route
+    trigger_detail: "GET / and GET /:id under /api/doctors"
+    source_anchors:
+      - path: backend/src/routes/doctorRoutes.ts
+        line: 7
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: mysql-pool
+        used_fields: [pool]
+  - name: admin-api
+    trigger: route
+    trigger_detail: "GET /stats under /api/admin"
+    source_anchors:
+      - path: backend/src/routes/adminRoutes.ts
+        line: 8
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: mysql-pool
+        used_fields: [pool]
+      - module: jwt-auth-middleware
+        used_fields: [authMiddleware]

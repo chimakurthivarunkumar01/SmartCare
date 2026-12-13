@@ -1,0 +1,34 @@
+unit: auth-api
+side_effects:
+  - source_loc: "backend/src/routes/authRoutes.ts:13"
+    effect: "Hash submitted password and insert user in MySQL."
+    must_preserve: true
+  - source_loc: "backend/src/routes/authRoutes.ts:21"
+    effect: "Issue a seven-day JWT after registration."
+    must_preserve: true
+  - source_loc: "backend/src/routes/authRoutes.ts:51"
+    effect: "Issue a seven-day JWT after valid credentials."
+    must_preserve: true
+branches:
+  - source_loc: "backend/src/routes/authRoutes.ts:42"
+    condition: "User is missing or password does not match"
+    behavior: "Return 401 with Invalid credentials."
+    must_preserve: true
+error_paths:
+  - source_loc: "backend/src/routes/authRoutes.ts:27"
+    trigger: "Registration throws."
+    outcome: "Return 500 Registration failed."
+    contract: "JSON {error: string}."
+    must_preserve: true
+  - source_loc: "backend/src/routes/authRoutes.ts:59"
+    trigger: "Login throws."
+    outcome: "Return 500 Login failed."
+    contract: "JSON {error: string}."
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "backend/src/routes/authRoutes.ts:13"
+    scope: "User insert and token issuance are not in an explicit transaction."
+    isolation: "database default"
+    must_preserve: false

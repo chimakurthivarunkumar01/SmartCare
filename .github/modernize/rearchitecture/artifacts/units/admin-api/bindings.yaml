@@ -1,0 +1,15 @@
+unit: admin-api
+bindings:
+  - type: route-declaration
+    name: "GET /api/admin/stats"
+    source_loc: "backend/src/routes/adminRoutes.ts:8"
+    target: "admin router"
+    must_appear_in_target: true
+    notes: "Authentication is applied but admin-role authorization is not."
+  - type: filter
+    name: "authMiddleware"
+    source_loc: "backend/src/routes/adminRoutes.ts:3"
+    target: "GET /stats"
+    must_appear_in_target: true
+    notes: "JWT authentication only."
+runtime_config: []

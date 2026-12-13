@@ -1,0 +1,50 @@
+services:
+  db:
+    environment:
+      POSTGRES_PASSWORD: ""
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+
+  backend:
+    environment:
+      APP_ENV: production
+      JWT_SECRET: ""
+      DATABASE_URL: ""
+      COOKIE_SECURE: "true"
+      CORS_ORIGINS: ${CORS_ORIGINS:?Set CORS_ORIGINS in the production environment}
+      AUTO_CREATE_DB: "false"
+      PASSWORD_RESET_URL: ${PASSWORD_RESET_URL:?Set PASSWORD_RESET_URL to the HTTPS reset page}
+    secrets:
+      - postgres_password
+      - jwt_secret
+      - llm_api_key
+      - email_api_key
+      - sms_api_key
+      - paypal_client_id
+      - paypal_client_secret
+      - payer_client_id
+      - payer_client_secret
+      - ocr_api_key
+
+secrets:
+  postgres_password:
+    file: ./secrets/postgres_password.txt
+  jwt_secret:
+    file: ./secrets/jwt_secret.txt
+  llm_api_key:
+    file: ./secrets/llm_api_key.txt
+  email_api_key:
+    file: ./secrets/email_api_key.txt
+  sms_api_key:
+    file: ./secrets/sms_api_key.txt
+  paypal_client_id:
+    file: ./secrets/paypal_client_id.txt
+  paypal_client_secret:
+    file: ./secrets/paypal_client_secret.txt
+  payer_client_id:
+    file: ./secrets/payer_client_id.txt
+  payer_client_secret:
+    file: ./secrets/payer_client_secret.txt
+  ocr_api_key:
+    file: ./secrets/ocr_api_key.txt

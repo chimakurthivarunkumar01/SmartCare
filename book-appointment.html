@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - MediCare Plus</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="appointment-page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                    <span class="logo-icon">⚕️</span>
+                    <span class="logo-text">MediCare<span class="logo-plus">Plus</span></span>
+                </div>
+                <button class="btn-back" onclick="window.location.href='index.html'">← Back to Home</button>
+            </div>
+        </nav>
+
+        <div class="appointment-container">
+            <div class="appointment-header">
+                <h1>Book Your Appointment</h1>
+                <p>Schedule a consultation with our expert doctors</p>
+            </div>
+
+            <div class="appointment-content">
+                <div class="appointment-form-section">
+                    <div class="form-card">
+                        <h2>Appointment Details</h2>
+                        <form class="appointment-form" onsubmit="handleAppointmentBooking(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Name *</label>
+                                    <input type="text" placeholder="Enter your full name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number *</label>
+                                    <input type="tel" placeholder="Enter your phone number" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Email Address *</label>
+                                    <input type="email" placeholder="Enter your email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Age</label>
+                                    <input type="number" placeholder="Enter your age" min="1" max="120">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Department *</label>
+                                    <select required onchange="updateDoctors(this.value)">
+                                        <option value="">Select Department</option>
+                                        <option value="cardiology">Cardiology</option>
+                                        <option value="neurology">Neurology</option>
+                                        <option value="pediatrics">Pediatrics</option>
+                                        <option value="orthopedics">Orthopedics</option>
+                                        <option value="dermatology">Dermatology</option>
+                                        <option value="general">General Medicine</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Doctor *</label>
+                                    <select id="doctorSelect" required>
+                                        <option value="">Select Doctor</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Preferred Date *</label>
+                                    <input type="date" required min="2026-02-10">
+                                </div>
+                                <div class="form-group">
+                                    <label>Preferred Time *</label>
+                                    <select required>
+                                        <option value="">Select Time</option>
+                                        <option value="09:00">09:00 AM</option>
+                                        <option value="10:00">10:00 AM</option>
+                                        <option value="11:00">11:00 AM</option>
+                                        <option value="14:00">02:00 PM</option>
+                                        <option value="15:00">03:00 PM</option>
+                                        <option value="16:00">04:00 PM</option>
+                                        <option value="17:00">05:00 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Reason for Visit</label>
+                                <textarea placeholder="Briefly describe your symptoms or reason for visit" rows="4"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Insurance Provider</label>
+                                <select>
+                                    <option value="">Select Insurance (Optional)</option>
+                                    <option value="blue-cross">Blue Cross Blue Shield</option>
+                                    <option value="aetna">Aetna</option>
+                                    <option value="cigna">Cigna</option>
+                                    <option value="united">United Healthcare</option>
+                                    <option value="medicare">Medicare</option>
+                                    <option value="self-pay">Self Pay</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-submit">Book Appointment</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="appointment-info-section">
+                    <div class="info-card">
+                        <h3>🏥 Hospital Location</h3>
+                        <div class="location-info">
+                            <p><strong>MediCare Plus Medical Center</strong></p>
+                            <p>📍 123 Healthcare Avenue</p>
+                            <p>Medical District, California 90210</p>
+                            <p>United States</p>
+                            <p>📞 Phone: +1 (555) 123-4567</p>
+                            <p>📧 Email: appointments@medicareplus.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>⏰ Operating Hours</h3>
+                        <div class="hours-info">
+                            <p><strong>Monday - Friday:</strong> 8:00 AM - 8:00 PM</p>
+                            <p><strong>Saturday:</strong> 9:00 AM - 6:00 PM</p>
+                            <p><strong>Sunday:</strong> 10:00 AM - 4:00 PM</p>
+                            <p><strong>Emergency:</strong> 24/7 Available</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>💰 Consultation Fees</h3>
+                        <div class="fees-info">
+                            <p><strong>General Consultation:</strong> $150</p>
+                            <p><strong>Specialist Consultation:</strong> $250</p>
+                            <p><strong>Emergency Visit:</strong> $400</p>
+                            <p><strong>Follow-up Visit:</strong> $100</p>
+                            <p class="note">*Insurance coverage may apply</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>📋 What to Bring</h3>
+                        <div class="bring-info">
+                            <ul>
+                                <li>Valid ID (Driver's License/Passport)</li>
+                                <li>Insurance Card</li>
+                                <li>List of Current Medications</li>
+                                <li>Previous Medical Records</li>
+                                <li>Payment Method</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

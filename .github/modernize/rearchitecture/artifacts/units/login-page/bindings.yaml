@@ -1,0 +1,15 @@
+unit: login-page
+bindings:
+  - type: route-declaration
+    name: "React Router route /login"
+    source_loc: "frontend/src/App.tsx:16"
+    target: "LoginPage"
+    must_appear_in_target: true
+    notes: "The form toggles login and registration."
+runtime_config:
+  - key: "API base URL"
+    source_loc: "frontend/src/pages/LoginPage.tsx:17"
+    source: code
+    default_value: "http://localhost:5000"
+    must_appear_in_target: true
+    notes: "Hardcoded API origin."

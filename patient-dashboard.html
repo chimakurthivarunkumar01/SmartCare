@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - MediCare Plus</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-page">
+        <nav class="dashboard-nav">
+            <div class="logo">⚕️ MediCare<span class="logo-plus">Plus</span></div>
+            <div class="nav-user">
+                <span>Welcome, Patient!</span>
+                <button class="btn-logout" onclick="window.location.href='index.html'">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <aside class="dashboard-sidebar">
+                <h3>Patient Portal</h3>
+                <ul>
+                    <li class="active">📊 Dashboard</li>
+                    <li onclick="showSection('appointments')">📅 My Appointments</li>
+                    <li onclick="showSection('book')">➕ Book Appointment</li>
+                    <li onclick="showSection('records')">📄 Medical Records</li>
+                    <li onclick="showSection('profile')">👤 Profile</li>
+                    <li onclick="showSection('settings')">⚙️ Settings</li>
+                </ul>
+            </aside>
+
+            <main class="dashboard-main">
+                <h1>Patient Dashboard</h1>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-info">
+                            <h3>5</h3>
+                            <p>Total Appointments</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <h3>3</h3>
+                            <p>Completed</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <h3>2</h3>
+                            <p>Upcoming</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👨‍⚕️</div>
+                        <div class="stat-info">
+                            <h3>3</h3>
+                            <p>Doctors Visited</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2>Upcoming Appointments</h2>
+                    <button class="btn-primary" onclick="showSection('book')">+ Book New</button>
+                </div>
+
+                <div class="appointments-list">
+                    <div class="appointment-card">
+                        <div class="apt-header">
+                            <div>
+                                <h3>Dr. Sarah Johnson</h3>
+                                <p class="specialty">Cardiologist</p>
+                            </div>
+                            <span class="status pending">Pending</span>
+                        </div>
+                        <div class="apt-details">
+                            <p>📅 February 15, 2026</p>
+                            <p>🕐 10:00 AM</p>
+                            <p>🏥 Cardiology Department</p>
+                        </div>
+                        <div class="apt-actions">
+                            <button class="btn-secondary">Reschedule</button>
+                            <button class="btn-danger">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div class="appointment-card">
+                        <div class="apt-header">
+                            <div>
+                                <h3>Dr. Michael Chen</h3>
+                                <p class="specialty">Neurologist</p>
+                            </div>
+                            <span class="status confirmed">Confirmed</span>
+                        </div>
+                        <div class="apt-details">
+                            <p>📅 February 20, 2026</p>
+                            <p>🕐 2:30 PM</p>
+                            <p>🏥 Neurology Department</p>
+                        </div>
+                        <div class="apt-actions">
+                            <button class="btn-secondary">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="actions-grid">
+                        <div class="action-card" onclick="showSection('book')">
+                            <span class="action-icon">📅</span>
+                            <h3>Book Appointment</h3>
+                            <p>Schedule with a doctor</p>
+                        </div>
+                        <div class="action-card" onclick="showSection('records')">
+                            <span class="action-icon">📄</span>
+                            <h3>View Records</h3>
+                            <p>Access medical history</p>
+                        </div>
+                        <div class="action-card" onclick="alert('Prescription feature coming soon!')">
+                            <span class="action-icon">💊</span>
+                            <h3>Prescriptions</h3>
+                            <p>View prescriptions</p>
+                        </div>
+                        <div class="action-card" onclick="alert('Lab results feature coming soon!')">
+                            <span class="action-icon">🔬</span>
+                            <h3>Lab Results</h3>
+                            <p>Check test results</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function showSection(section) {
+            alert(`Navigating to ${section} section...\nThis will be fully functional when connected to the backend!`);
+        }
+    </script>
+</body>
+</html>

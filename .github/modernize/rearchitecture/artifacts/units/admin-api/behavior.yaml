@@ -1,0 +1,16 @@
+unit: admin-api
+side_effects: []
+branches: []
+error_paths:
+  - source_loc: "backend/src/routes/adminRoutes.ts:31"
+    trigger: "Any statistics query fails."
+    outcome: "Return 500 Failed to fetch stats."
+    contract: "JSON {error: string}."
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "backend/src/routes/adminRoutes.ts:7"
+    scope: "Four independent read-only count queries."
+    isolation: "database default"
+    must_preserve: false

@@ -1,0 +1,15 @@
+unit: api-server
+bindings:
+  - type: route-declaration
+    name: "Express application and router mounts"
+    source_loc: "backend/src/server.ts:11"
+    target: "Express app"
+    must_appear_in_target: true
+    notes: "Mounts auth, appointments, doctors, and admin routers; JSON and CORS middleware are global."
+runtime_config:
+  - key: PORT
+    source_loc: "backend/src/server.ts:12"
+    source: env
+    default_value: "5000"
+    must_appear_in_target: true
+    notes: "HTTP listener port."

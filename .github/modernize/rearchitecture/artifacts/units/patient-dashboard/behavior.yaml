@@ -1,0 +1,23 @@
+unit: patient-dashboard
+side_effects:
+  - source_loc: "frontend/src/pages/PatientDashboard.tsx:21"
+    effect: "Clear localStorage when the user logs out."
+    must_preserve: true
+branches:
+  - source_loc: "frontend/src/pages/PatientDashboard.tsx:69"
+    condition: "Appointment list is empty"
+    behavior: "Show an empty-state prompt to book the first appointment."
+    must_preserve: true
+error_paths:
+  - source_loc: "frontend/src/pages/PatientDashboard.tsx:18"
+    trigger: "Appointment request rejects."
+    outcome: "Log failure; page retains the empty list."
+    contract: "No user-visible error state."
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "frontend/src/pages/PatientDashboard.tsx:1"
+    scope: "Read-only API call."
+    isolation: "not applicable"
+    must_preserve: false

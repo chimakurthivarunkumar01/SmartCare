@@ -1,0 +1,11 @@
+unit: api-server
+side_effects: []
+branches: []
+error_paths: []
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "backend/src/server.ts:28"
+    scope: "Server listens; no transaction."
+    isolation: "not applicable"
+    must_preserve: false
